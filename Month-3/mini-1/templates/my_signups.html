@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My Registered Shifts</h1>
+
+{% for signup in signups %}
+
+<div class="card p-3 mb-3">
+
+    <h3>{{ signup.shift.title }}</h3>
+
+    <p>Event: {{ signup.shift.event.name }}</p>
+
+    <p>Status: Registered ✅</p>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-warning">
+
+    No shifts joined yet.
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

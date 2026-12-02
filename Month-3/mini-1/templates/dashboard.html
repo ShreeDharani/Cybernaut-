@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h1>Dashboard</h1>
+
+    <h4>
+        Welcome,
+        {{ request.user.username }}
+    </h4>
+
+    <p>
+        Role:
+        <strong>{{ request.user.role }}</strong>
+    </p>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-4 text-center">
+            <h1>{{ total_events }}</h1>
+            <p>Total Events</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-4 text-center">
+            <h1>{{ total_shifts }}</h1>
+            <p>Total Shifts</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark p-4 text-center">
+            <h1>{{ total_users }}</h1>
+            <p>Total Users</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-dark text-white p-4 text-center">
+            <h1>{{ total_signups }}</h1>
+            <p>Total Signups</p>
+        </div>
+    </div>
+
+</div>
+
+<br><br>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card p-4 text-center">
+
+            <h2>📅</h2>
+
+            <h4>Events</h4>
+
+            <p>
+                View all available events.
+            </p>
+
+            <a href="/events/"
+               class="btn btn-warning">
+
+                View Events
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-4 text-center">
+
+            <h2>⏰</h2>
+
+            <h4>Shifts</h4>
+
+            <p>
+                View available shifts.
+            </p>
+
+            <a href="/shifts/"
+               class="btn btn-info">
+
+                View Shifts
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-4 text-center">
+
+            <h2>✅</h2>
+
+            <h4>My Signups</h4>
+
+            <p>
+                View registered shifts.
+            </p>
+
+            <a href="/my-signups/"
+               class="btn btn-success">
+
+                My Signups
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-4 text-center">
+
+            <h2>⚙️</h2>
+
+            <h4>Admin Panel</h4>
+
+            <p>
+                Manage events and shifts.
+            </p>
+
+            <a href="/admin/"
+               class="btn btn-dark">
+
+                Open Admin
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<br><br>
+
+<div class="card p-4">
+
+    <h3>System Features</h3>
+
+    <ul>
+
+        <li>✅ Event Management</li>
+
+        <li>✅ Shift Management</li>
+
+        <li>✅ Volunteer Registration</li>
+
+        <li>✅ Dashboard Reports</li>
+
+        <li>✅ Capacity Validation</li>
+
+        <li>✅ Remaining Seat Tracking</li>
+
+        <li>✅ One Volunteer → One Shift</li>
+
+        <li>✅ Role Based Access</li>
+
+    </ul>
+
+</div>
+
+{% endblock %}
