@@ -62,26 +62,3 @@ def user_logout(request):
     logout(request)
 
     return redirect('/')
-from django.http import HttpResponse
-from django.contrib.auth import get_user_model
-
-
-def make_admin(request):
-
-    User = get_user_model()
-
-    if not User.objects.filter(username="admin2026").exists():
-
-        User.objects.create_superuser(
-            username="admin2026",
-            email="admin2026@gmail.com",
-            password="Admin@123"
-        )
-
-        return HttpResponse(
-            "Superuser created successfully."
-        )
-
-    return HttpResponse(
-        "Superuser already exists."
-    )

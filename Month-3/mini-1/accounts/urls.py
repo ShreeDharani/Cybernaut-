@@ -26,10 +26,4 @@ urlpatterns = [
         name='logout'
     ),
 
-    path(
-        'make-admin/',
-        make_admin,
-        name='make_admin'
-    ),
-
 ]
