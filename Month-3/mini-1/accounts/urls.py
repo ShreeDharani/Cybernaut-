@@ -3,7 +3,6 @@ from .views import (
     register,
     user_login,
     user_logout,
-    make_admin
 )
 
 urlpatterns = [
