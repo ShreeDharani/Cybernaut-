@@ -70,23 +70,18 @@ def make_admin(request):
 
     User = get_user_model()
 
-    try:
+    user = User.objects.order_by('-id').first()
 
-        user = User.objects.get(
-            username="admin2026"
-        )
+    if user:
 
         user.is_staff = True
         user.is_superuser = True
-
         user.save()
 
         return HttpResponse(
-            "Admin permissions granted successfully."
+            f"Admin permissions granted to {user.username}"
         )
 
-    except User.DoesNotExist:
-
-        return HttpResponse(
-            "User not found."
-        )
+    return HttpResponse(
+        "No users found."
+    )
