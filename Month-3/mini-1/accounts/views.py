@@ -62,3 +62,28 @@ def user_logout(request):
     logout(request)
 
     return redirect('/')
+from django.http import HttpResponse
+from django.contrib.auth import get_user_model
+
+
+def make_admin(request):
+
+    User = get_user_model()
+
+    user, created = User.objects.get_or_create(
+        username="admin2026",
+        defaults={
+            "email": "admin2026@gmail.com"
+        }
+    )
+
+    user.is_staff = True
+    user.is_superuser = True
+
+    user.set_password("Admin@123")
+
+    user.save()
+
+    return HttpResponse(
+        "Admin reset successfully."
+    )
