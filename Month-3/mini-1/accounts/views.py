@@ -64,19 +64,24 @@ def user_logout(request):
     return redirect('/')
 from django.http import HttpResponse
 from django.contrib.auth import get_user_model
-from accounts.models import CustomUser
 
 
 def make_admin(request):
 
-    output = ""
+    User = get_user_model()
 
-    output += f"CustomUser Count: {CustomUser.objects.count()}<br>"
+    if not User.objects.filter(username="admin2026").exists():
 
-    for user in CustomUser.objects.all():
-
-        output += (
-            f"CustomUser: {user.username}<br>"
+        User.objects.create_superuser(
+            username="admin2026",
+            email="admin2026@gmail.com",
+            password="Admin@123"
         )
 
-    return HttpResponse(output)
+        return HttpResponse(
+            "Superuser created successfully."
+        )
+
+    return HttpResponse(
+        "Superuser already exists."
+    )
