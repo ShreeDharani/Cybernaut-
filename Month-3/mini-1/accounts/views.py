@@ -70,8 +70,15 @@ def make_admin(request):
 
     User = get_user_model()
 
-    count = User.objects.count()
+    output = f"""
+    User Model: {User.__name__}<br>
+    Total Users: {User.objects.count()}<br>
+    """
 
-    return HttpResponse(
-        f"Total Users: {count}"
-    )
+    for user in User.objects.all():
+
+        output += (
+            f"Username: {user.username}<br>"
+        )
+
+    return HttpResponse(output)
