@@ -73,7 +73,7 @@ def make_admin(request):
     try:
 
         user = User.objects.get(
-            username="shreedharani"
+            username="admin2026"
         )
 
         user.is_staff = True
@@ -88,5 +88,5 @@ def make_admin(request):
     except User.DoesNotExist:
 
         return HttpResponse(
-            "User not found. Please register first."
+            "User not found."
         )
