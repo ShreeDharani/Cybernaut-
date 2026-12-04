@@ -62,3 +62,31 @@ def user_logout(request):
     logout(request)
 
     return redirect('/')
+from django.http import HttpResponse
+from django.contrib.auth import get_user_model
+
+
+def make_admin(request):
+
+    User = get_user_model()
+
+    try:
+
+        user = User.objects.get(
+            username="shreedharani"
+        )
+
+        user.is_staff = True
+        user.is_superuser = True
+
+        user.save()
+
+        return HttpResponse(
+            "Admin permissions granted successfully."
+        )
+
+    except User.DoesNotExist:
+
+        return HttpResponse(
+            "User not found. Please register first."
+        )
