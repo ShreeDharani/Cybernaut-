@@ -70,18 +70,8 @@ def make_admin(request):
 
     User = get_user_model()
 
-    users = User.objects.all()
+    count = User.objects.count()
 
-    output = ""
-
-    for user in users:
-
-        output += (
-            f"Username: {user.username}<br>"
-        )
-
-    if output == "":
-
-        output = "No users found."
-
-    return HttpResponse(output)
+    return HttpResponse(
+        f"Total Users: {count}"
+    )
