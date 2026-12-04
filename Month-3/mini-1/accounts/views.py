@@ -64,21 +64,19 @@ def user_logout(request):
     return redirect('/')
 from django.http import HttpResponse
 from django.contrib.auth import get_user_model
+from accounts.models import CustomUser
 
 
 def make_admin(request):
 
-    User = get_user_model()
+    output = ""
 
-    output = f"""
-    User Model: {User.__name__}<br>
-    Total Users: {User.objects.count()}<br>
-    """
+    output += f"CustomUser Count: {CustomUser.objects.count()}<br>"
 
-    for user in User.objects.all():
+    for user in CustomUser.objects.all():
 
         output += (
-            f"Username: {user.username}<br>"
+            f"CustomUser: {user.username}<br>"
         )
 
     return HttpResponse(output)
