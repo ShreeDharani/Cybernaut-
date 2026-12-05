@@ -1,4 +1,5 @@
 from django.urls import path
+
 from .views import (
     register,
     user_login,
@@ -23,11 +24,6 @@ urlpatterns = [
         'logout/',
         user_logout,
         name='logout'
-    ),
-    path(
-        'make-admin/',
-        make_admin,
-        name='make_admin'
     ),
 
 ]
