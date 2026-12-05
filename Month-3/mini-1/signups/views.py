@@ -1,9 +1,19 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from shifts.models import Shift
-from .models import Signup
+from django.shortcuts import (
+    render,
+    redirect,
+    get_object_or_404
+)
+
 from django.contrib import messages
 
+from django.contrib.auth.decorators import login_required
 
+from shifts.models import Shift
+
+from .models import Signup
+
+
+@login_required
 def signup_shift(request, shift_id):
 
     shift = get_object_or_404(
@@ -11,7 +21,6 @@ def signup_shift(request, shift_id):
         id=shift_id
     )
 
-    # Check if volunteer already joined ANY shift
     existing_signup = Signup.objects.filter(
         volunteer=request.user
     ).exists()
@@ -20,12 +29,11 @@ def signup_shift(request, shift_id):
 
         messages.error(
             request,
-            "You have already joined a shift. Only one shift is allowed."
+            "You have already joined a shift."
         )
 
         return redirect('/shifts/')
 
-    # Capacity check
     current_count = Signup.objects.filter(
         shift=shift
     ).count()
@@ -39,7 +47,6 @@ def signup_shift(request, shift_id):
 
         return redirect('/shifts/')
 
-    # Create signup
     Signup.objects.create(
         volunteer=request.user,
         shift=shift
@@ -53,6 +60,7 @@ def signup_shift(request, shift_id):
     return redirect('/my-signups/')
 
 
+@login_required
 def my_signups(request):
 
     signups = Signup.objects.filter(
