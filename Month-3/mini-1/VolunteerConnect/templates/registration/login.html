@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Sign in · VolunteerConnect{% endblock %}
+{% block auth_content %}<span class="eyebrow">WELCOME BACK</span><h2>Sign in to your workspace</h2><p class="muted">Manage your volunteering activity in one place.</p>
+<form method="post">{% csrf_token %}{% if form.errors %}<div class="alert alert-danger">Invalid username or password.</div>{% endif %}
+<div class="mb-3"><label class="form-label">Username</label><input class="form-control" name="username" required autofocus></div>
+<div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" required></div>
+<button class="btn btn-primary w-100 mt-2">Sign in <i class="bi bi-arrow-right ms-1"></i></button></form>
+<p class="auth-switch">New volunteer? <a href="{% url 'register' %}">Create an account</a></p>{% endblock %}
