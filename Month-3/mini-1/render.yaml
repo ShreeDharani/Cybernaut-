@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: volunteerconnect
-    env: python
-    buildCommand: "./build.sh"
-    startCommand: "gunicorn volunteerconnect.wsgi:application"
