@@ -1,0 +1,521 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+{% block crumb %}Analytics{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">EVENTSYNC ANALYTICS</div>
+        <h1>Analytics Dashboard</h1>
+        <p>Monitor event registrations and actual participant attendance.</p>
+    </div>
+
+    <button class="btn btn-primary no-print" onclick="window.print()">
+        Print Analytics
+    </button>
+</div>
+
+
+<!-- EVENT FILTER -->
+
+<div class="panel filter-panel">
+
+    <form method="GET"
+          action="{{ url_for('analytics') }}"
+          class="filter-form">
+
+        <div class="filter-field">
+            <label for="event_id">Select Event</label>
+
+            <select name="event_id" id="event_id">
+
+                <option value="">All Events</option>
+
+                {% for event in events %}
+                <option value="{{ event.id }}"
+                    {% if selected_event == event.id %}selected{% endif %}>
+                    {{ event.title }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Apply Filter
+        </button>
+
+        <a href="{{ url_for('analytics') }}"
+           class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+</div>
+
+
+<!-- SUMMARY CARDS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">TOTAL EVENTS</div>
+        <div class="stat-value">{{ total_events }}</div>
+        <div class="stat-note">Events created in EventSync</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">TOTAL REGISTRATIONS</div>
+        <div class="stat-value">{{ total_registrations }}</div>
+        <div class="stat-note">Reserved session seats</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">TOTAL ATTENDANCE</div>
+        <div class="stat-value">{{ total_attendance }}</div>
+        <div class="stat-note">Successful check-ins</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">ATTENDANCE RATE</div>
+        <div class="stat-value">{{ attendance_rate }}%</div>
+        <div class="stat-note">
+            Registered participants who checked in
+        </div>
+    </div>
+
+</div>
+
+
+<!-- CHARTS -->
+
+<div class="analytics-grid">
+
+    <!-- EVENT-WISE ATTENDANCE -->
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Event-wise Attendance</h2>
+                <p>Attendance comparison across events.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="eventChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- REGISTRATION VS ATTENDANCE -->
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Registration vs Attendance</h2>
+                <p>Participants who attended versus those who did not.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="registrationChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- MONTHLY ATTENDANCE -->
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Monthly Attendance Trend</h2>
+                <p>Attendance changes over time.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- SESSION-WISE ATTENDANCE -->
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Session-wise Attendance</h2>
+                <p>Participants checked into each session.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="sessionChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CHART DATA FROM FLASK -->
+
+<div
+    id="chartData"
+    hidden
+    data-event-labels='{{ event_labels | tojson | forceescape }}'
+    data-event-attendance='{{ event_attendance | tojson | forceescape }}'
+    data-session-labels='{{ session_labels | tojson | forceescape }}'
+    data-session-attendance='{{ session_attendance | tojson | forceescape }}'
+    data-monthly-labels='{{ monthly_labels | tojson | forceescape }}'
+    data-monthly-attendance='{{ monthly_attendance | tojson | forceescape }}'
+    data-registered-attendance='{{ registered_attendance | tojson | forceescape }}'
+    data-not-attended='{{ not_attended | tojson | forceescape }}'>
+</div>
+
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartData = document.getElementById("chartData");
+
+    // Read chart data
+
+    const eventLabels = JSON.parse(chartData.dataset.eventLabels);
+    const eventAttendance = JSON.parse(chartData.dataset.eventAttendance);
+
+    const sessionLabels = JSON.parse(chartData.dataset.sessionLabels);
+    const sessionAttendance = JSON.parse(chartData.dataset.sessionAttendance);
+
+    const monthlyLabels = JSON.parse(chartData.dataset.monthlyLabels);
+    const monthlyAttendance = JSON.parse(chartData.dataset.monthlyAttendance);
+
+    const registeredAttendance = JSON.parse(
+        chartData.dataset.registeredAttendance
+    );
+
+    const notAttended = JSON.parse(
+        chartData.dataset.notAttended
+    );
+
+
+    // EVENT-WISE ATTENDANCE CHART
+
+    new Chart(document.getElementById("eventChart"), {
+
+        type: "bar",
+
+        data: {
+            labels: eventLabels,
+
+            datasets: [{
+                label: "Attendance",
+                data: eventAttendance,
+                backgroundColor: "#6366f1",
+                borderRadius: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+
+    });
+
+
+    // REGISTRATION VS ATTENDANCE CHART
+
+    new Chart(document.getElementById("registrationChart"), {
+
+        type: "doughnut",
+
+        data: {
+            labels: [
+                "Attended",
+                "Not Attended"
+            ],
+
+            datasets: [{
+                data: [
+                    registeredAttendance,
+                    notAttended
+                ],
+
+                backgroundColor: [
+                    "#10b981",
+                    "#f59e0b"
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+
+    });
+
+
+    // MONTHLY ATTENDANCE CHART
+
+    new Chart(document.getElementById("monthlyChart"), {
+
+        type: "line",
+
+        data: {
+            labels: monthlyLabels,
+
+            datasets: [{
+                label: "Monthly Attendance",
+                data: monthlyAttendance,
+
+                borderColor: "#6366f1",
+                backgroundColor: "rgba(99, 102, 241, 0.12)",
+
+                fill: true,
+                tension: 0.35,
+
+                pointRadius: 5,
+                pointHoverRadius: 7
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+
+    });
+
+
+    // SESSION-WISE ATTENDANCE CHART
+
+    new Chart(document.getElementById("sessionChart"), {
+
+        type: "bar",
+
+        data: {
+            labels: sessionLabels,
+
+            datasets: [{
+                label: "Attendance",
+                data: sessionAttendance,
+
+                backgroundColor: "#0ea5e9",
+                borderRadius: 8
+            }]
+        },
+
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+
+    });
+
+});
+
+</script>
+
+
+<!-- ANALYTICS STYLING -->
+
+<style>
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter-panel {
+    padding: 20px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+}
+
+.filter-form {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 230px;
+}
+
+.filter-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.filter-field select {
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.analytics-panel {
+    min-width: 0;
+    padding: 24px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.analytics-panel h2 {
+    font-size: 18px;
+    color: #1e293b;
+    margin: 0 0 8px;
+}
+
+.analytics-panel p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-field {
+        width: 100%;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+    }
+
+}
+
+@media print {
+
+    .sidebar,
+    .topbar,
+    .page-footer,
+    button,
+    .filter-panel,
+    .no-print {
+        display: none !important;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .analytics-panel {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+}
+
+</style>
+
+{% endblock %}

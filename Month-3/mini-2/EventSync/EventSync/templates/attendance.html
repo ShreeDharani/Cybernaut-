@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}Attendance Report{% endblock %}
+{% block crumb %}Attendance Report{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">WORKSHOP ANALYTICS</div>
+        <h1>Attendance Report</h1>
+        <p>View actual participant attendance and check-in records.</p>
+    </div>
+
+    <button class="btn btn-primary" onclick="window.print()">
+        Print Report
+    </button>
+</div>
+
+<!-- Attendance Summary -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">TOTAL ATTENDANCE</div>
+        <div class="stat-value">{{ total_attendance }}</div>
+        <div class="stat-note">Successful check-in records</div>
+    </div>
+
+</div>
+
+<!-- Attendance Table -->
+<div class="panel table-panel">
+
+    <div class="panel-header">
+        <div>
+            <h2>Attendance Records</h2>
+            <p>Participants who have checked into sessions.</p>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>PARTICIPANT</th>
+                    <th>PARTICIPANT CODE</th>
+                    <th>EVENT</th>
+                    <th>SESSION</th>
+                    <th>CHECKED BY</th>
+                    <th>CHECK-IN DATE</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        <b>{{ record.participant.user.full_name }}</b>
+                        <small class="table-sub">
+                            {{ record.participant.user.email }}
+                        </small>
+                    </td>
+
+                    <td>{{ record.participant.participant_code }}</td>
+
+                    <td>{{ record.session.event.title }}</td>
+
+                    <td>{{ record.session.title }}</td>
+
+                    <td>{{ record.checker.full_name if record.checker else 'Unknown' }}</td>
+
+                    <td>
+                        {{ record.checked_at.strftime('%d %b %Y, %I:%M %p') }}
+                    </td>
+
+                    <td>
+                        <span class="status status-active">
+                            Present
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="empty-cell">
+                        No attendance records found yet.
+                        Attendance will appear here after a successful check-in.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

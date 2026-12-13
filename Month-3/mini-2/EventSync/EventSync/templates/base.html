@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EventSync{% endblock %} | EventSync</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6fa;
+            color: #1f2937;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #172033;
+            color: #ffffff;
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid #344054;
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #6366f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #aab4c5;
+            margin-top: 4px;
+        }
+
+        .nav-label {
+            color: #8995aa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 10px 12px;
+            text-transform: uppercase;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #303d58;
+            color: #ffffff;
+        }
+
+        .sidebar nav a.active {
+            border-left: 3px solid #818cf8;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #344054;
+            padding-top: 18px;
+        }
+
+        .user-info {
+            padding: 10px 12px 16px;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #aab4c5;
+            margin-top: 5px;
+            text-transform: capitalize;
+        }
+
+        .logout-link {
+            display: block;
+            padding: 11px 12px;
+            color: #fca5a5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .logout-link:hover {
+            background: #3b2934;
+        }
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .topbar-right {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .main-content {
+            padding: 30px 32px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .flash-message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .flash-message.error,
+        .flash-message.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .flash-message.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .page-footer {
+            padding: 18px 32px;
+            color: #94a3b8;
+            font-size: 12px;
+            border-top: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 210px;
+                min-width: 210px;
+            }
+
+            .main-content {
+                padding: 22px 18px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .app-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+                margin-bottom: 12px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nav-label {
+                padding-left: 5px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
+            }
+
+            .topbar {
+                height: 55px;
+            }
+
+            .main-content {
+                padding: 18px 12px;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            .topbar,
+            .page-footer,
+            button,
+            .no-print {
+                display: none !important;
+            }
+
+            .app-layout,
+            .main-area {
+                display: block;
+            }
+
+            .main-content {
+                padding: 0;
+            }
+
+            body {
+                background: #ffffff;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    {% if current_user.is_authenticated %}
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+
+            <div>
+                <div class="brand-name">EventSync</div>
+                <div class="brand-subtitle">Event Management System</div>
+            </div>
+        </div>
+
+        <div class="nav-label">Main Menu</div>
+
+        <nav>
+
+            <a href="/dashboard"
+               class="{{ 'active' if request.path == '/dashboard' else '' }}">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/events"
+               class="{{ 'active' if request.path.startswith('/events') else '' }}">
+                <span class="nav-icon">▣</span>
+                Events
+            </a>
+
+            <a href="/sessions"
+               class="{{ 'active' if request.path.startswith('/sessions') else '' }}">
+                <span class="nav-icon">◷</span>
+                Sessions
+            </a>
+
+            {% if current_user.role == 'participant' %}
+            <a href="/my-registrations"
+               class="{{ 'active' if request.path == '/my-registrations' else '' }}">
+                <span class="nav-icon">▤</span>
+                My Registrations
+            </a>
+            {% endif %}
+
+            {% if current_user.role in ['organizer', 'checker'] %}
+            <a href="/check-in"
+               class="{{ 'active' if request.path == '/check-in' else '' }}">
+                <span class="nav-icon">✓</span>
+                Live Check-in
+            </a>
+            {% endif %}
+
+            {% if current_user.role == 'organizer' %}
+
+            <div class="nav-label">Management</div>
+
+            <a href="/participants"
+               class="{{ 'active' if request.path.startswith('/participants') else '' }}">
+                <span class="nav-icon">♙</span>
+                Participants
+            </a>
+
+            <a href="/attendance"
+               class="{{ 'active' if request.path == '/attendance' else '' }}">
+                <span class="nav-icon">▤</span>
+                Attendance Report
+            </a>
+
+            <a href="/analytics"
+               class="{{ 'active' if request.path == '/analytics' else '' }}">
+                <span class="nav-icon">▥</span>
+                Analytics
+            </a>
+
+            <a href="/audit"
+               class="{{ 'active' if request.path == '/audit' else '' }}">
+                <span class="nav-icon">◉</span>
+                Audit History
+            </a>
+
+            {% endif %}
+
+            <div class="nav-label">Account</div>
+
+            <a href="/profile"
+               class="{{ 'active' if request.path == '/profile' else '' }}">
+                <span class="nav-icon">♙</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-info">
+                <div class="user-name">
+                    {{ current_user.full_name }}
+                </div>
+
+                <div class="user-role">
+                    {{ current_user.role }}
+                </div>
+            </div>
+
+            <a href="/logout" class="logout-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    {% endif %}
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        {% if current_user.is_authenticated %}
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                EventSync / {% block crumb %}Dashboard{% endblock %}
+            </div>
+
+            <div class="topbar-right">
+                Welcome, {{ current_user.full_name }}
+            </div>
+
+        </header>
+        {% endif %}
+
+        <main class="main-content">
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- PAGE CONTENT -->
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+        <footer class="page-footer">
+            © {{ 2026 }} EventSync. Event Management and Attendance System.
+        </footer>
+
+    </div>
+
+</div>
+
+{% block scripts %}
+{% endblock %}
+
+</body>
+</html>

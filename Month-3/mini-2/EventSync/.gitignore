@@ -1,0 +1,7 @@
+venv/
+.env
+eventsync.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage

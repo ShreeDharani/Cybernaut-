@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Registrations{% endblock %}
+{% block crumb %}My Registrations{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">PARTICIPANT AREA</div>
+        <h1>My Registrations</h1>
+        <p>View all your registered workshop sessions.</p>
+    </div>
+
+    <a href="{{ url_for('sessions') }}" class="btn btn-primary">
+        Explore Sessions
+    </a>
+</div>
+
+<div class="panel table-panel">
+    <div class="table-scroll">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>SESSION</th>
+                    <th>EVENT</th>
+                    <th>DATE & TIME</th>
+                    <th>REGISTERED ON</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in registrations %}
+
+                <tr>
+                    <td>
+                        <b>{{ r.session.title }}</b>
+                    </td>
+
+                    <td>
+                        {{ r.session.event.title }}
+                    </td>
+
+                    <td>
+                        {{ r.session.starts_at.strftime('%d %b %Y, %H:%M') }}
+                    </td>
+
+                    <td>
+                        {{ r.registered_at.strftime('%d %b %Y, %H:%M') }}
+                    </td>
+
+                    <td>
+                        {% if r.session.is_active %}
+                            <span class="status status-active">
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="status status-cancelled">
+                                Paused
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-cell">
+                        You haven't registered for any sessions yet.
+
+                        <a href="{{ url_for('sessions') }}">
+                            Browse Sessions
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

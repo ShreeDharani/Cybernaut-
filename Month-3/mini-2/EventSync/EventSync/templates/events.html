@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}Events{% endblock %}
+{% block crumb %}Events{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">WORKSHOP DIRECTORY</div>
+        <h1>Explore Events</h1>
+        <p>Discover events, explore sessions and register for activities.</p>
+    </div>
+
+    {% if current_user.role == 'organizer' %}
+    <a class="btn btn-primary" href="{{ url_for('event_new') }}">
+        ＋ New event
+    </a>
+    {% endif %}
+</div>
+
+<form class="filter-bar" method="get">
+    <div class="search-field">
+        <span>⌕</span>
+        <input name="q" value="{{ q }}"
+               placeholder="Search events by title...">
+    </div>
+
+    <select name="status">
+        <option value="">All statuses</option>
+        {% for s in ['upcoming', 'active', 'completed', 'cancelled'] %}
+        <option value="{{ s }}" {% if status == s %}selected{% endif %}>
+            {{ s|title }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button class="btn btn-dark btn-sm" type="submit">
+        Apply filters
+    </button>
+</form>
+
+<div class="event-grid">
+
+    {% for e in events %}
+
+    <article class="event-tile">
+
+        <div class="event-tile-top">
+            <div class="event-symbol">▦</div>
+            <span class="status status-{{ e.status }}">
+                {{ e.status|title }}
+            </span>
+        </div>
+
+        <div class="event-date-line">
+            {{ e.event_date.strftime('%A, %d %B %Y') }}
+        </div>
+
+        <h3>{{ e.title }}</h3>
+
+        <p>
+            {{ e.description or 'Workshop event and session information.' }}
+        </p>
+
+        <div class="event-meta">
+            <span>⌖ {{ e.location }}</span>
+            <span>◷ {{ e.sessions|length }} sessions</span>
+        </div>
+
+        <div class="event-tile-actions">
+
+            <a class="btn btn-primary btn-sm"
+               href="{{ url_for('sessions', event_id=e.id) }}">
+                View Sessions & Register →
+            </a>
+
+            {% if current_user.role == 'organizer' %}
+            <a class="btn btn-dark btn-sm"
+               href="{{ url_for('event_edit', event_id=e.id) }}">
+                Edit Event
+            </a>
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="empty-panel">
+        <h3>No events found</h3>
+        <p>Try changing your search or status filters.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
