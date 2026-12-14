@@ -202,3 +202,7 @@ input:focus,select:focus,textarea:focus{border-color:#9cbe48!important;box-shado
         grid-template-columns: 1fr;
     }
 }
+/* FIX: Remove extra space after sidebar */
+.app-layout > .main-area {
+    margin-left: 0 !important;
+}

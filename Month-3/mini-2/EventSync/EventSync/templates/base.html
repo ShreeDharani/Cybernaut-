@@ -27,9 +27,16 @@
             min-height: 100vh;
         }
 
+        /* SIDEBAR */
         .sidebar {
             width: 250px;
             min-width: 250px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+            overflow-y: auto;
+            flex-shrink: 0;
             background: #172033;
             color: #ffffff;
             padding: 25px 16px;
@@ -111,10 +118,12 @@
             font-size: 17px;
         }
 
+        /* USER AND LOGOUT */
         .sidebar-bottom {
             margin-top: auto;
             border-top: 1px solid #344054;
             padding-top: 18px;
+            flex-shrink: 0;
         }
 
         .user-info {
@@ -134,19 +143,31 @@
             text-transform: capitalize;
         }
 
+        .logout-form {
+            margin: 0;
+            width: 100%;
+        }
+
         .logout-link {
             display: block;
+            width: 100%;
             padding: 11px 12px;
             color: #fca5a5;
+            background: transparent;
+            border: none;
             text-decoration: none;
             border-radius: 8px;
             font-size: 14px;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
         }
 
         .logout-link:hover {
             background: #3b2934;
         }
 
+        /* MAIN AREA */
         .main-area {
             flex: 1;
             min-width: 0;
@@ -155,7 +176,7 @@
         }
 
         .topbar {
-            height: 70px;
+            min-height: 70px;
             background: #ffffff;
             border-bottom: 1px solid #e5e7eb;
             display: flex;
@@ -180,6 +201,7 @@
             width: 100%;
         }
 
+        /* FLASH MESSAGES */
         .flash-messages {
             margin-bottom: 20px;
         }
@@ -217,6 +239,7 @@
             background: #ffffff;
         }
 
+        /* TABLET */
         @media (max-width: 850px) {
             .sidebar {
                 width: 210px;
@@ -232,6 +255,7 @@
             }
         }
 
+        /* MOBILE */
         @media (max-width: 650px) {
             .app-layout {
                 flex-direction: column;
@@ -240,6 +264,10 @@
             .sidebar {
                 width: 100%;
                 min-width: 100%;
+                height: auto;
+                max-height: none;
+                position: relative;
+                overflow-y: visible;
                 padding: 15px;
             }
 
@@ -262,7 +290,7 @@
             }
 
             .topbar {
-                height: 55px;
+                min-height: 55px;
             }
 
             .main-content {
@@ -270,6 +298,7 @@
             }
         }
 
+        /* PRINT */
         @media print {
             .sidebar,
             .topbar,
@@ -293,6 +322,8 @@
             }
         }
     </style>
+
+    {% block head %}{% endblock %}
 </head>
 
 <body>
@@ -301,7 +332,6 @@
 
     {% if current_user.is_authenticated %}
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="brand">
@@ -403,9 +433,19 @@
                 </div>
             </div>
 
-            <a href="/logout" class="logout-link">
-                ↪ Logout
-            </a>
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  class="logout-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-link">
+                    ↪ Logout
+                </button>
+
+            </form>
 
         </div>
 
@@ -413,7 +453,6 @@
 
     {% endif %}
 
-    <!-- MAIN AREA -->
     <div class="main-area">
 
         {% if current_user.is_authenticated %}
@@ -432,7 +471,6 @@
 
         <main class="main-content">
 
-            <!-- FLASH MESSAGES -->
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                 <div class="flash-messages">
@@ -445,22 +483,23 @@
                 {% endif %}
             {% endwith %}
 
-            <!-- PAGE CONTENT -->
-            {% block content %}
-            {% endblock %}
+            {% if current_user.is_authenticated %}
+                {% block content %}{% endblock %}
+            {% else %}
+                {% block public_content %}{% endblock %}
+            {% endif %}
 
         </main>
 
         <footer class="page-footer">
-            © {{ 2026 }} EventSync. Event Management and Attendance System.
+            © 2026 EventSync. Event Management and Attendance System.
         </footer>
 
     </div>
 
 </div>
 
-{% block scripts %}
-{% endblock %}
+{% block scripts %}{% endblock %}
 
 </body>
 </html>

@@ -1,7 +1,227 @@
-﻿{% extends "base.html" %}{% block title %}Live workshop operations{% endblock %}{% block content %}
-<nav class="public-nav"><a class="brand" href="/"><span class="brand-mark">E</span><span>Event<span class="brand-blue">Sync</span><small>WORKSHOP OPERATIONS</small></span></a><div><a class="nav-link" href="{{ url_for('login') }}">Sign in</a><a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">Join an event <span>â†’</span></a></div></nav>
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> REAL-TIME EVENT INTELLIGENCE</div><h1>Every check-in.<br><span>One clear picture.</span></h1><p class="hero-lead">A smarter way to manage workshop attendance. Keep your sessions organized, your check-ins secure, and your attendance data live.</p><div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('register') }}">Get started <span>â†’</span></a><a class="btn btn-outline" href="{{ url_for('login') }}">Open workspace</a></div><div class="hero-trust"><span>âœ“ Secure participant codes</span><span>âœ“ Live attendance</span><span>âœ“ Duplicate protection</span></div></div>
-<div class="hero-visual"><div class="visual-glow"></div><div class="mock-window"><div class="mock-top"><div class="window-dots"><i></i><i></i><i></i></div><span>EVENT OVERVIEW</span><span class="mock-live">â— LIVE</span></div><div class="mock-body"><div class="mock-greeting">Workshop overview <span>Today â†—</span></div><div class="mock-stats"><div><small>CHECKED IN</small><b>248</b><em>â†‘ 12% this hour</em></div><div><small>ACTIVE SESSIONS</small><b>06</b><em>Across 3 tracks</em></div></div><div class="mock-chart"><div class="chart-head">Attendance activity <small>LIVE UPDATES</small></div><div class="bars">{% for h in [28,42,35,60,48,75,58,88,68,95,72,84] %}<i style="height:{{h}}%"></i>{% endfor %}</div><div class="chart-labels"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div></div><div class="mock-session"><span class="session-icon">â—ˆ</span><div><b>Designing for impact</b><small>Room A Â· Main track</small></div><strong>38/50</strong></div><div class="mock-session"><span class="session-icon purple">âŒ˜</span><div><b>Secure by design</b><small>Room B Â· Tech track</small></div><strong>42/45</strong></div></div></div><div class="float-chip"><span>âœ“</span><div><b>Check-in verified</b><small>Just now Â· Secure entry</small></div></div></div></section>
-<section class="feature-strip"><div><b>01</b><span><strong>One connected workspace</strong><small>Events, sessions and people in sync.</small></span></div><div><b>02</b><span><strong>Reliable check-ins</strong><small>Unique codes and duplicate prevention.</small></span></div><div><b>03</b><span><strong>Live visibility</strong><small>Know attendance as it happens.</small></span></div></section>
-<section class="landing-bottom"><div><div class="eyebrow">BUILT FOR BETTER EVENTS</div><h2>Less manual tracking.<br>More meaningful moments.</h2></div><a class="btn btn-dark" href="{{ url_for('register') }}">Create your participant account â†’</a></section>
+﻿
+{% extends "base.html" %}
+
+{% block title %}Live workshop operations{% endblock %}
+
+{% block public_content %}
+
+<!-- PUBLIC NAVIGATION -->
+<nav class="public-nav">
+
+    <a class="brand" href="/">
+        <span class="brand-mark">E</span>
+        <span>
+            Event<span class="brand-blue">Sync</span>
+            <small>WORKSHOP OPERATIONS</small>
+        </span>
+    </a>
+
+    <div>
+        <a class="nav-link" href="{{ url_for('login') }}">Sign in</a>
+
+        <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">
+            Join an event <span>→</span>
+        </a>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-copy">
+
+        <div class="eyebrow">
+            <span class="live-dot"></span>
+            REAL-TIME EVENT INTELLIGENCE
+        </div>
+
+        <h1>
+            Every check-in.<br>
+            <span>One clear picture.</span>
+        </h1>
+
+        <p class="hero-lead">
+            A smarter way to manage workshop attendance.
+            Keep your sessions organized, your check-ins secure,
+            and your attendance data live.
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="btn btn-primary" href="{{ url_for('register') }}">
+                Get started <span>→</span>
+            </a>
+
+            <a class="btn btn-outline" href="{{ url_for('login') }}">
+                Open workspace
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+            <span>✓ Secure participant codes</span>
+            <span>✓ Live attendance</span>
+            <span>✓ Duplicate protection</span>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD PREVIEW -->
+    <div class="hero-visual">
+
+        <div class="visual-glow"></div>
+
+        <div class="mock-window">
+
+            <div class="mock-top">
+                <div class="window-dots">
+                    <i></i><i></i><i></i>
+                </div>
+
+                <span>EVENT OVERVIEW</span>
+                <span class="mock-live">● LIVE</span>
+            </div>
+
+            <div class="mock-body">
+
+                <div class="mock-greeting">
+                    Workshop overview
+                    <span>Today ↗</span>
+                </div>
+
+                <div class="mock-stats">
+
+                    <div>
+                        <small>CHECKED IN</small>
+                        <b>248</b>
+                        <em>↑ 12% this hour</em>
+                    </div>
+
+                    <div>
+                        <small>ACTIVE SESSIONS</small>
+                        <b>06</b>
+                        <em>Across 3 tracks</em>
+                    </div>
+
+                </div>
+
+                <div class="mock-chart">
+
+                    <div class="chart-head">
+                        Attendance activity
+                        <small>LIVE UPDATES</small>
+                    </div>
+
+                    <div class="bars">
+                        {% for h in [28,42,35,60,48,75,58,88,68,95,72,84] %}
+                            <i style="height:{{ h }}%"></i>
+                        {% endfor %}
+                    </div>
+
+                    <div class="chart-labels">
+                        <span>09:00</span>
+                        <span>10:00</span>
+                        <span>11:00</span>
+                        <span>12:00</span>
+                    </div>
+
+                </div>
+
+                <div class="mock-session">
+
+                    <span class="session-icon">▣</span>
+
+                    <div>
+                        <b>Designing for impact</b>
+                        <small>Room A · Main track</small>
+                    </div>
+
+                    <strong>38/50</strong>
+
+                </div>
+
+                <div class="mock-session">
+
+                    <span class="session-icon purple">⌘</span>
+
+                    <div>
+                        <b>Secure by design</b>
+                        <small>Room B · Tech track</small>
+                    </div>
+
+                    <strong>42/45</strong>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="float-chip">
+
+            <span>✓</span>
+
+            <div>
+                <b>Check-in verified</b>
+                <small>Just now · Secure entry</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE SECTION -->
+<section class="feature-strip">
+
+    <div>
+        <b>01</b>
+        <span>
+            <strong>One connected workspace</strong>
+            <small>Events, sessions and people in sync.</small>
+        </span>
+    </div>
+
+    <div>
+        <b>02</b>
+        <span>
+            <strong>Reliable check-ins</strong>
+            <small>Unique codes and duplicate prevention.</small>
+        </span>
+    </div>
+
+    <div>
+        <b>03</b>
+        <span>
+            <strong>Live visibility</strong>
+            <small>Know attendance as it happens.</small>
+        </span>
+    </div>
+
+</section>
+
+
+<!-- BOTTOM SECTION -->
+<section class="landing-bottom">
+
+    <div>
+        <div class="eyebrow">BUILT FOR BETTER EVENTS</div>
+
+        <h2>
+            Less manual tracking.<br>
+            More meaningful moments.
+        </h2>
+    </div>
+
+    <a class="btn btn-dark" href="{{ url_for('register') }}">
+        Create your participant account →
+    </a>
+
+</section>
+
 {% endblock %}

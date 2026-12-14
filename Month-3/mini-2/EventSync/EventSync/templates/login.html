@@ -1,2 +1,105 @@
-{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block public_content %}
-<div class="auth-layout"><div class="auth-art"><a class="brand brand-light" href="/"><span class="brand-mark">E</span><span>Event<span class="brand-blue">Sync</span><small>WORKSHOP OPERATIONS</small></span></a><div class="auth-art-copy"><div class="eyebrow">YOUR EVENT COMMAND CENTER</div><h1>Welcome back<br>to <span>better events.</span></h1><p>One workspace to keep every workshop running smoothly.</p></div><div class="auth-art-foot">LIVE ATTENDANCE · SECURE CHECK-IN · CLEAR INSIGHTS</div></div><div class="auth-panel"><div class="auth-form-wrap"><div class="eyebrow">WORKSPACE ACCESS</div><h2>Sign in</h2><p class="muted">Enter your account details to continue.</p><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email address<input type="email" name="email" placeholder="you@example.com" required></label><label>Password<input type="password" name="password" placeholder="Your password" required></label><button class="btn btn-primary btn-full">Sign in <span>→</span></button></form><p class="auth-switch">New to EventSync? <a href="{{ url_for('register') }}">Create account</a></p><a class="back-link" href="/">← Back to home</a></div></div></div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block public_content %}
+
+<div class="auth-layout">
+
+    <!-- LEFT SIDE DESIGN -->
+    <div class="auth-art">
+
+        <a class="brand brand-light" href="/">
+            <span class="brand-mark">E</span>
+
+            <span>
+                Event<span class="brand-blue">Sync</span>
+                <small>WORKSHOP OPERATIONS</small>
+            </span>
+        </a>
+
+        <div class="auth-art-copy">
+
+            <div class="eyebrow">YOUR EVENT COMMAND CENTER</div>
+
+            <h1>
+                Welcome back<br>
+                to <span>better events.</span>
+            </h1>
+
+            <p>
+                One workspace to keep every workshop running smoothly.
+            </p>
+
+        </div>
+
+        <div class="auth-art-foot">
+            LIVE ATTENDANCE · SECURE CHECK-IN · CLEAR INSIGHTS
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE LOGIN FORM -->
+    <div class="auth-panel">
+
+        <div class="auth-form-wrap">
+
+            <div class="eyebrow">WORKSPACE ACCESS</div>
+
+            <h2>Sign in</h2>
+
+            <p class="muted">
+                Enter your account details to continue.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('login') }}"
+                  class="form-stack">
+
+                <!-- CSRF TOKEN -->
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <label>
+                    Email address
+
+                    <input type="email"
+                           name="email"
+                           placeholder="you@example.com"
+                           required>
+                </label>
+
+                <label>
+                    Password
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Your password"
+                           required>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Sign in <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                New to EventSync?
+                <a href="{{ url_for('register') }}">Create account</a>
+            </p>
+
+            <a class="back-link" href="/">
+                ← Back to home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
