@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="Two students exchanging skills over a laptop">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e4d5ff"/><stop offset="1" stop-color="#b4f0e5"/></linearGradient><linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#8059e9"/><stop offset="1" stop-color="#4930ad"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<path d="M67 263C22 151 113 45 228 52c102-55 234-9 266 89 62 106-4 214-109 226-120 38-270 7-318-104Z" fill="url(#bg)"/>
+<circle cx="91" cy="105" r="10" fill="#f4ae70"/><path d="m460 62 5 13 14 5-14 5-5 14-5-14-14-5 14-5Z" fill="#8662df"/><path d="m70 195 4 9 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#00a79a"/>
+<ellipse cx="279" cy="377" rx="215" ry="15" fill="#6e6c9b" opacity=".22" filter="url(#shadow)"/>
+<!-- left student -->
+<path d="M86 337c-1-55 8-100 47-113l45 1c36 12 52 48 58 110Z" fill="url(#shirt)"/>
+<path d="M138 222v-30h38v34q-20 21-38-4" fill="#b96f51"/>
+<path d="M112 147c-5-47 77-55 87-2l-6 39c-6 28-26 42-45 35-25-8-35-35-36-72" fill="#e7a07b"/>
+<path d="M111 170c-26-24-20-66 8-78 11-23 38-19 50-8 25-4 42 17 36 43-17 1-30-10-38-19-10 21-30 27-48 29l2 31Z" fill="#25243d"/>
+<circle cx="115" cy="172" r="10" fill="#e7a07b"/><path d="M144 164q5-5 10 0m17-2q5-5 10 0" fill="none" stroke="#352a39" stroke-width="4" stroke-linecap="round"/><path d="M153 189q11 10 21-1" fill="none" stroke="#8b4543" stroke-width="3" stroke-linecap="round"/>
+<path d="M100 279q18 31 58 45l37 7-4 19-47-4q-55-13-61-43" fill="#7750d6"/><path d="m191 330 24-3q15 4 13 15l-38 8Z" fill="#e7a07b"/>
+<!-- right student -->
+<path d="M344 182c-25-36-13-85 23-97 47-15 80 17 77 65l-3 77-98 4Z" fill="#29283f"/>
+<path d="M326 338c5-57 15-96 54-111l44-1c38 12 51 52 57 111Z" fill="#00a99b"/>
+<path d="M382 226v-32h36v33q-17 18-36-1" fill="#c58061"/>
+<path d="M354 146c1-35 25-49 51-41 24 7 35 29 28 59-5 32-25 53-48 47-20-5-32-33-31-65" fill="#f0b08a"/>
+<path d="M349 150c-6-36 15-61 49-61 29-1 49 19 48 47-24-2-43-14-54-30-6 21-23 35-43 44" fill="#29283f"/>
+<path d="M365 161q5-5 10 0m18 0q5-5 10 0" fill="none" stroke="#352a39" stroke-width="4" stroke-linecap="round"/><path d="M375 185q11 10 21 0" fill="none" stroke="#9b514b" stroke-width="3" stroke-linecap="round"/>
+<path d="M460 274q-22 32-63 47l-30 9 5 19 48-11q44-14 56-43" fill="#008f83"/><path d="m371 330-22-2q-14 2-16 13l39 8Z" fill="#f0b08a"/>
+<!-- laptop -->
+<path d="M179 263q-2-8 8-8h184q9 0 7 9l-17 91H198Z" fill="#34305c"/><path d="M189 265h178l-15 78H205Z" fill="#555084"/><circle cx="278" cy="304" r="18" fill="#d9caff"/><path d="M267 304h20m-7-7 7 7-7 7" stroke="#6244d7" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M185 354h190l-8 12H194Z" fill="#282444"/>
+<!-- floating skill cards -->
+<g transform="translate(35 43) rotate(-8 63 23)"><rect width="126" height="43" rx="15" fill="white"/><circle cx="23" cy="21" r="12" fill="#e9e1ff"/><path d="m18 21 4 4 7-9" fill="none" stroke="#6945d6" stroke-width="3"/><text x="42" y="27" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#352a64">Python</text></g>
+<g transform="translate(400 44) rotate(8 58 23)"><rect width="120" height="43" rx="15" fill="white"/><circle cx="22" cy="21" r="12" fill="#d3f4eb"/><path d="m17 21 4 4 7-9" fill="none" stroke="#008d81" stroke-width="3"/><text x="40" y="27" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#245951">UI/UX</text></g>
+<g transform="translate(228 74)"><circle cx="49" cy="49" r="44" fill="#fff" opacity=".85"/><path d="M23 41h46l-11-11m11 11L58 52M75 57H29l11-11m-11 11 11 11" stroke="#6945d6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
